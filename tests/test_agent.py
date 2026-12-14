@@ -166,3 +166,13 @@ def test_save_trace_writes_jsonl(toolbox, tmp_path):
     path = tmp_path / "trace" / "events.jsonl"
     agent.save_trace(path)
     assert json.loads(path.read_text(encoding="utf-8").splitlines()[0])["type"] == "user"
+def test_sour_food_refund(toolbox):
+    agent = Agent(RuleLLM(), toolbox, customer_id="C107")
+    result = agent.ask("The curd rice in KTS1033 was sour. Refund please.")
+
+    assert result["tools_used"] == [
+        "get_order",
+        "calculate_refund",
+        "issue_refund"
+    ]
+    assert "Rs 135" in result["answer"]
