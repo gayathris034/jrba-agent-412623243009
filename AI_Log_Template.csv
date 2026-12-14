@@ -1,0 +1,7 @@
+S.No,Task,AI tool,Prompt I typed,What AI gave,How I checked it,Correct? Yes/Partly/No
+1,Tasks 1-4,ChatGPT,"bulid the complete project  of the problem statement",Generated the project structure and implementation files,"Ran python -m pytest -q (29 passed), python evals.py (10/12), python evals.py --no-guardrails (7/12), and the two-turn CLI example.",Partly
+2,Task 1,,,,,
+3,Task 2,,,,,
+4,Task 3,,,,,
+5,Task 4,,,,,
+6,Task 4,,,,,
